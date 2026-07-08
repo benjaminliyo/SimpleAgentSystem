@@ -16,13 +16,13 @@ Why this implementation approach was chosen. Note any non-obvious decisions PM d
 
 -
 
-## Requirement Coverage
+## Implementation Checklist
 
-Map each acceptance criterion from the task packet to where it's implemented.
+One row per acceptance criterion from the task packet, plus one row per additional feature or behavior you built (sub-features, edge-case handling). Concrete evidence lets the Reviewer accept a row without re-running it.
 
-| Criterion | Where implemented | How verified |
-|---|---|---|
-|  |  |  |
+| # | Criterion / feature | Where implemented | How to exercise & expected result | Verification evidence (test / command) |
+|---|---|---|---|---|
+| 1 |  |  |  |  |
 
 ## Tests Added Or Updated
 

@@ -38,7 +38,7 @@ List constraints that affect the solution.
 
 ## Acceptance Criteria
 
-Each item should be specific enough for the Reviewer to verify against the implementation.
+Doubles as the Reviewer's request-coverage list: every distinct client request — including small asks made in passing — appears as its own criterion, specific enough for the Reviewer to verify against the implementation. Intentionally excluded requests go under Non-Goals.
 
 -
 

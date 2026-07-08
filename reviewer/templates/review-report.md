@@ -8,13 +8,13 @@ PASS / FAIL
 
 Brief explanation of the decision.
 
-## Acceptance Criteria Coverage
+## Checklist Verification
 
-Walk through each criterion from the task packet.
+One row per acceptance criterion from the task packet and per Implementation Checklist row from the implementation report (rows covering the same item merge into one).
 
-| Criterion | Satisfied? | Evidence |
-|---|---|---|
-|  | PASS / FAIL |  |
+| # | Item | Source | Verdict | Evidence (accepted Developer's / exercised myself) |
+|---|---|---|---|---|
+| 1 |  | task packet / impl report | PASS / FAIL |  |
 
 ## Verification Review
 

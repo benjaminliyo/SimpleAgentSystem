@@ -4,7 +4,7 @@ A portable, zero-install multi-agent system for **PM → Developer → Reviewer*
 
 No skills, no plugins, no agent registration. Just three folders with `AGENTS.md` files, a shared workspace, and two optional helper scripts.
 
-For the full-featured version with skill registration and subagent spawning, see [MultiAgentSystem](https://github.com/) (separate repo).
+For the full-featured version with skill registration and subagent spawning, see [MultiAgentSystem](https://github.com/benjaminliyo/MultiAgentSystem) (separate repo).
 
 ---
 
@@ -12,6 +12,7 @@ For the full-featured version with skill registration and subagent spawning, see
 
 ```
 SimpleAgentSystem/
+├── AGENTS.md    ← setup instructions for a coding agent opened at the repo root
 ├── pm/           ← Codex/Claude project: PM role
 ├── developer/    ← Codex/Claude project: Developer role
 ├── reviewer/    ← Codex/Claude project: Reviewer role
@@ -34,6 +35,7 @@ One-time:
 
 1. Clone this repo to your local machine.
 2. (Recommended) Pin `pm/`, `developer/`, `reviewer/` as three separate projects in your coding agent.
+3. (Optional) If your coding agent supports skills, open a conversation at the **repo root** and ask it to complete setup. The root `AGENTS.md` instructs it to configure role-appropriate skills for each role folder (e.g. brainstorming/planning for PM, TDD/debugging for Developer, verification for Reviewer) and to keep broad do-everything skill packs out of individual roles.
 
 That's it. The `workspace/runs/` folder starts empty and fills up as you run tasks.
 
@@ -48,16 +50,13 @@ That's it. The `workspace/runs/` folder starts empty and fills up as you run tas
 Open a conversation in the `pm/` project. Paste:
 
 ```
-Read AGENTS.md.
-
-Client request:
-<paste your request here>
+<Write your request or start a discussion>
 ```
 
 PM will:
 - ask clarification questions if needed
 - create `workspace/runs/<date>-<slug>/`
-- save `artifacts/task-packet.md`
+- save `artifacts/task-packet.md` (acceptance criteria cover every client request 1:1 — they double as the Reviewer's request-coverage list)
 - write a `task_assignment` message in `messages/`
 - tell you the **Run ID** and to switch to the Developer conversation
 
@@ -66,17 +65,15 @@ PM will:
 Open a conversation in the `developer/` project. Paste:
 
 ```
-Read AGENTS.md.
-
 Run ID: <id-from-pm>
-Target project: <absolute path to the code you want changed>
+Implement the plan.
 ```
 
 Developer will:
 - read the task packet and all prior messages
 - implement against the target project
 - run verification
-- save `artifacts/implementation-report.md`
+- save `artifacts/implementation-report.md` (includes an **Implementation Checklist** — every criterion and feature built, with how to exercise it and verification evidence)
 - write a `ready_for_review` message
 - tell you to switch to the Reviewer conversation
 
@@ -85,15 +82,14 @@ Developer will:
 Open a conversation in the `reviewer/` project. Paste:
 
 ```
-Read AGENTS.md.
-
 Run ID: <same-id>
-Target project: <same path>
+Ready for review.
 ```
 
 Reviewer will:
 - read the task packet, implementation report, and message history
 - inspect the diff in the target project
+- verify **both lists** item by item — acceptance criteria from PM, Implementation Checklist from Developer — accepting the Developer's concrete evidence where checkable, independently exercising what's core, risky, or weakly evidenced
 - save `artifacts/review-report.md` with PASS or FAIL
 - write a `review_result` message
 - tell you what to do next

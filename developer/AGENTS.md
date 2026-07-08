@@ -97,6 +97,12 @@ Verification may include: unit tests, integration tests, linting, type checks, b
 
 Never report work as complete without saying what verification ran.
 
+## Implementation Checklist
+
+Your implementation report must include an **Implementation Checklist**: one row per acceptance criterion, plus one row per additional feature or behavior you built beyond the packet's literal wording (sub-features, edge-case handling). Each row states where it's implemented, how to exercise it with the expected result, and the concrete verification evidence (named test, actual command run).
+
+Don't just restate the acceptance criteria: if you built it, list it. Concrete evidence is what keeps the review cheap — the Reviewer may accept a row on your evidence, but rows with vague or missing evidence get re-run by the Reviewer, or failed.
+
 ## Templates
 
 - `./templates/implementation-report.md` — your primary handoff artifact
